@@ -8,19 +8,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-color: #0a0a12;
-            --surface-color: #161625;
-            --primary-color: #ff3300;
-            --primary-hover: #b34dff;
-            --text-color: #e0e0ff;
-            --text-muted: #aaa;
-            --success-color: #50fa7b;
-            --error-color: #ff5555;
-            --border-radius: 8px;
-            --shadow-color: rgba(122, 0, 255, 0.3);
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -29,42 +16,32 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            color: var(--text-color);
+            color: white;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             padding: 20px;
             background-image: url('riot1.png');
+            background-color: black;
+            background-size: cover;
+            background-position: center;
         }
 
         .container {
             width: 100%;
             max-width: 500px;
-            background-color: var(--surface-color);
+            background-color: black;
             padding: 40px;
-            border-radius: var(--border-radius);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 3);
+            border-radius: 8px;
+            box-shadow: 0 8px 30px black;
             text-align: center;
         }
    
-        .sign{
-            float:inline-end;
-            align-items: center;
-            text-align: center;
-            max-width: 500px;
-            width: 100%;
-        }
-
         h1 {
-            color: var(--primary-color);
+            color: red;
             margin-bottom: 10px;
             font-size: 1.8rem;
-        }
-
-        p {
-            color: var(--text-muted);
-            margin-bottom: 30px;
         }
 
         .ping-button {
@@ -74,17 +51,15 @@
             padding: 12px 30px;
             font-size: 1rem;
             font-weight: 600;
-            border-radius: var(--border-radius);
+            border-radius: 8px;
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .ping-button:disabled {
             cursor: not-allowed;
             opacity: 0.6;
-            transform: none;
-            box-shadow: none;
         }
+        
         #results {
             margin-top: 30px;
             font-size: 1rem;
@@ -96,67 +71,56 @@
             align-items: center;
         }
 
-        .result-item {
+        a {
+            text-decoration: none;
+            color: red;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .result-success {
+            background-color: green;
+            color: white;
             padding: 15px;
-            border-radius: var(--border-radius);
+            border-radius: 8px;
             width: 100%;
         }
 
-        a{
-            text-decoration: none;
+        .result-error {
+            background-color: red;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            width: 100%;
         }
 
-        .result-item.success {
-            background-color: green;
-        }
-
-        .result-item.error {
-            background-color: rgba(255, 85, 85, 0.1);
-            border-left: 4px solid var(--error-color);
-            color: var(--error-color);
-        }
-
-        .result-item strong {
+        .result-success strong, .result-error strong {
             font-size: 1.2rem;
         }
 
         .note {
             margin-top: 15px;
             font-size: 0.8rem;
-            color: var(--text-muted);
+            color: #aaa;
         }
-        .spinner {
-            border: 4px solid rgba(255, 255, 255, 0.2);
-            border-left-color: var(--primary-hover);
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
     </style>
 </head>
-<body><div>
+<body>
     <div class="container">
         <h1>Valorant Latency Test</h1>
         <br>
         <button id="testButton" class="ping-button">Test Connection</button>
         <div id="results"></div>
     </div>
-    <br>
-    <div class="sign">By <a href="https://youtu.be/2mnBRZNAA_0?si=wXOWPfUP1_VMGonn">Adolf</a> Voltic</div></div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const testButton = document.getElementById('testButton');
-            const resultsDiv = document.getElementById('results');
-            const riotUrl = 'https://www.riotgames.com/en';
+            const results1 = document.getElementById('results');
+            const riotUrl = 'https://www.riotgames.com/en';            
             testButton.addEventListener('click', testRiotLatency);
-
             async function measureLatency(url) {
                 const startTime = performance.now();
                 try {
@@ -167,28 +131,24 @@
                     return { latency: null, success: false };
                 }
             }
-
             async function testRiotLatency() {
                 testButton.disabled = true;
-                resultsDiv.innerHTML = '<div class="spinner"></div>';
-
+                results1.innerHTML = '<p>Testing...</p>';
                 const result = await measureLatency(riotUrl);
-
                 testButton.disabled = false;
-
                 if (result.success) {
-                    resultsDiv.innerHTML = `
-                        <div class="result-item success">
+                    results1.innerHTML = `
+                        <div class="result-success">
                             Connection Successful<br>
                             Latency: <strong>${result.latency} ms</strong>
                         </div>
                         <div class="note">
-                            <strong>Note:</strong> Press "Test Connection" repeatedly to get finer results
+                            <strong>Note:</strong> Press "Test Connection" repeatedly to get finer results.
                         </div>
                     `;
                 } else {
-                    resultsDiv.innerHTML = `
-                        <div class="result-item error">
+                    results1.innerHTML = `
+                        <div class="result-error">
                             <strong>Connection Failed</strong><br>
                             Could not reach riotgames.com. Check your network connection.
                         </div>
